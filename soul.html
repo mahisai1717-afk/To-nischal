@@ -1,0 +1,456 @@
+``html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Nischal, My Everything 💖</title>
+    <style>
+        :root {
+            --primary-love: #ff3860;
+            --soft-rose: #ffafcc;
+            --deep-blush: #e02447;
+            --parchment: #fffafb;
+            --text-dark: #2d1318;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: radial-gradient(circle, #fff0f3 0%, #ffe5ec 100%);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            perspective: 1500px;
+        }
+
+        /* Floating particles container */
+        .universe-bg {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Envelope Interactive Stage */
+        .stage {
+            position: relative;
+            width: 420px;
+            height: 280px;
+            margin-top: 50px;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: var(--soft-rose);
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            box-shadow: 0 30px 60px rgba(224, 36, 71, 0.2);
+            cursor: pointer;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-12px) scale(1.02);
+        }
+
+        /* Envelope Top Flap */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 210px solid transparent;
+            border-right: 210px solid transparent;
+            border-top: 160px solid var(--primary-love);
+            transform-origin: top;
+            transition: transform 0.4s ease 0.3s, z-index 0.1s ease 0.4s;
+            z-index: 4;
+            filter: drop-shadow(0 4px 5px rgba(0,0,0,0.08));
+        }
+
+        /* Envelope Interior & Pockets */
+        .pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 210px solid #ff9ebb;
+            border-right: 210px solid #ff9ebb;
+            border-bottom: 150px solid #ff7597;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            z-index: 3;
+        }
+
+        /* Sparkling Heart Seal */
+        .heart-seal {
+            position: absolute;
+            top: 145px;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--deep-blush), var(--primary-love));
+            border-radius: 50%;
+            z-index: 5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 0 10px 20px rgba(220, 20, 60, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: heartbeat 1.4s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            30% { transform: translate(-50%, -50%) scale(1.12); }
+            60% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* The Letter Canvas */
+        .letter {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 390px;
+            height: 250px;
+            background-color: var(--parchment);
+            border-radius: 12px;
+            padding: 35px 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            z-index: 2;
+            transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1) 0.1s, 
+                        height 0.7s cubic-bezier(0.19, 1, 0.22, 1) 0.4s, 
+                        top 0.7s cubic-bezier(0.19, 1, 0.22, 1) 0.4s,
+                        z-index 0.1s ease 0.4s;
+            overflow: hidden;
+            color: var(--text-dark);
+            border: 1px solid rgba(255, 175, 204, 0.2);
+        }
+
+        .letter-content {
+            opacity: 0;
+            transition: opacity 0.5s ease 0.8s;
+            font-size: 15.5px;
+            line-height: 1.8;
+            height: 100%;
+        }
+
+        .letter h2 {
+            font-family: 'Georgia', serif;
+            color: var(--deep-blush);
+            margin-bottom: 22px;
+            font-size: 26px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .letter p {
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .soul-claim {
+            background: linear-gradient(to top, rgba(255, 56, 96, 0.15) 50%, transparent 50%);
+            font-weight: 600;
+            color: var(--deep-blush);
+        }
+
+        .signature {
+            text-align: right;
+            font-weight: 700;
+            font-style: italic;
+            font-size: 17px;
+            color: var(--primary-love);
+            margin-top: 30px;
+            border-top: 1px dotted var(--soft-rose);
+            padding-top: 12px;
+        }
+
+        /* Control Unit for Music */
+        .music-gadget {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: white;
+            border: 2px solid var(--soft-rose);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 56, 96, 0.15);
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .music-gadget:hover {
+            transform: scale(1.1);
+        }
+
+        /* Opened Application States */
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+            transition: transform 0.4s ease, z-index 0.1s ease 0.1s;
+        }
+
+        .envelope-wrapper.open .heart-seal {
+            transform: translate(-50%, -160px) scale(0);
+            opacity: 0;
+            animation: none;
+        }
+
+        .envelope-wrapper.open .letter {
+            top: -260px;
+            height: 560px;
+            z-index: 5;
+            box-shadow: 0 35px 70px rgba(45, 19, 24, 0.15);
+        }
+
+        .envelope-wrapper.open .letter-content {
+            opacity: 1;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        /* Micro Scrollbar style */
+        .letter-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .letter-content::-webkit-scrollbar-thumb {
+            background-color: var(--soft-rose);
+            border-radius: 10px;
+        }
+
+        /* Whimsical Floating Animations */
+        @keyframes driftUp {
+            0% { transform: translateY(105vh) translateX(0) rotate(0deg) scale(0.6); opacity: 1; }
+            50% { transform: translateY(50vh) translateX(30px) rotate(180deg) scale(1); }
+            100% { transform: translateY(-10vh) translateX(-20px) rotate(360deg) scale(1.3); opacity: 0; }
+        }
+
+        .sprite {
+            position: absolute;
+            animation: driftUp 7s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Helper Callouts */
+        .guide-text {
+            position: absolute;
+            bottom: -55px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: var(--deep-blush);
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            animation: floatHint 2s infinite ease-in-out;
+        }
+
+        @keyframes floatHint {
+            0%, 100% { transform: translateY(0); opacity: 0.8; }
+            50% { transform: translateY(-6px); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Web Audio Synthesis Engine for Soft, Beautiful Piano Chords (No external files needed) -->
+    <button class="music-gadget" id="musicController" onclick="handleMusicBlock(event)">🎵</button>
+
+    <div class="universe-bg" id="visualUniverse"></div>
+
+    <div class="stage">
+        <div class="envelope-wrapper" id="loveEnvelope" onclick="revealLoveLetter()">
+            <div class="flap"></div>
+            <div class="pocket"></div>
+            <div class="heart-seal">❤️</div>
+            
+            <div class="letter">
+                <div class="letter-content">
+                    <h2>My Beautiful Nischal, 🌸</h2>
+                    <p>From the moment you entered my life i found my happiness everything beautifully shifted. I am writing this to you today because my soul needs to say it completely, plainly, and directly: <span class="soul-claim">I love you truly, whole-heartedly, with absolutely everything that I am.</span> 🔐</p>
+                    
+                    <p>You aren't just a part of my life; you are my entire universe. Without you here by my side, I honestly cannot live. A world without your voice, your laugh, and your existence would be completely empty of any meaning to me. You are my home, my peace, and my absolute everything. 🌎✨</p>
+                    
+                    <p>I want you to hold this promise deep in your heart and never let it go: <span class="soul-claim">I am never, ever going to leave you.</span> No matter how much the world shifts or what paths we cross, my hand is locked in yours forever. 🤝❤️</p>
+                    
+                    <p>Please just be my best, walk this life with me, and trust us completely. I give you my absolute word—<span class="soul-claim">you will never, ever regret choosing me.</span> I will spend every single day making sure you feel like the most loved person on this planet. 👑💖</p>
+                    
+                    <div class="signature">Yours wholly, forever and always,<br>Sai Mahidhar 🌹</div>
+                </div>
+            </div>
+            <div class="guide-text" id="actionHint">Tap the heart to unlock my whole soul ✨</div>
+        </div>
+    </div>
+
+    <script>
+        const universe = document.getElementById('visualUniverse');
+        const elementsList = ['❤️', '💖', '✨', '🌸', '💕', '💫', '🌹', '🕊️'];
+        const musicController = document.getElementById('musicController');
+        
+        let audioCtx = null;
+        let isPlaying = false;
+        let sequenceId = null;
+
+        // Initialize Web Audio API for soft romantic background music
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Generate a beautifully soft piano-like harmonic note
+        function playPianoNote(freq, startTime, duration) {
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            // Soft sine wave blended with a tiny bit of warmth triangle
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, startTime);
+            
+            // Romantic, gentle fading profile
+            gainNode.gain.setValueAtTime(0.0, startTime);
+            gainNode.gain.linearRampToValueAtTime(0.12, startTime + 0.1); // soft attack
+            gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + duration); // smooth decay
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+        }
+
+        // Loop structured gentle, dreamlike emotional chord progression
+        function playMelodyLoop() {
+            if (!isPlaying) return;
+            
+            let now = audioCtx.currentTime;
+            
+            // Soft chord progressions (Am -> F -> C -> G roots built gently)
+            // Measure 1: A minor blend
+            playPianoNote(220.00, now, 3.5);       // A3
+            playPianoNote(261.63, now + 0.4, 3.0); // C4
+            playPianoNote(329.63, now + 0.8, 2.5); // E4
+            playPianoNote(440.00, now + 1.2, 2.0); // A4
+
+            // Measure 2: F Major blend
+            playPianoNote(174.61, now + 4.0, 3.5); // F3
+            playPianoNote(261.63, now + 4.4, 3.0); // C4
+            playPianoNote(349.23, now + 4.8, 2.5); // F4
+            playPianoNote(440.00, now + 5.2, 2.0); // A4
+
+            // Measure 3: C Major blend
+            playPianoNote(261.63, now + 8.0, 3.5); // C4
+            playPianoNote(329.63, now + 8.4, 3.0); // E4
+            playPianoNote(392.00, now + 8.8, 2.5); // G4
+            playPianoNote(523.25, now + 9.2, 2.0); // C5
+
+            // Measure 4: G Major warm finish
+            playPianoNote(196.00, now + 12.0, 3.5); // G3
+            playPianoNote(293.66, now + 12.4, 3.0); // D4
+            playPianoNote(392.00, now + 12.8, 2.5); // G4
+            playPianoNote(493.88, now + 13.2, 2.0); // B4
+
+            // Schedule next looping sequence
+            sequenceId = setTimeout(playMelodyLoop, 16000);
+        }
+
+        function startMusic() {
+            initAudio();
+            if (!isPlaying) {
+                isPlaying = true;
+                musicController.innerText = '🔊';
+                playMelodyLoop();
+            }
+        }
+
+        function stopMusic() {
+            isPlaying = false;
+            musicController.innerText = '🔇';
+            if (sequenceId) clearTimeout(sequenceId);
+        }
+
+        function handleMusicBlock(event) {
+            event.stopPropagation(); 
+            if (!isPlaying) {
+                startMusic();
+            } else {
+                stopMusic();
+            }
+        }
+
+        function spawnSprite(isBurst = false) {
+            const sprite = document.createElement('div');
+            sprite.classList.add('sprite');
+            sprite.innerText = elementsList[Math.floor(Math.random() * elementsList.length)];
+            
+            sprite.style.left = Math.random() * 100 + 'vw';
+            
+            const baseDuration = isBurst ? 3 : 5;
+            sprite.style.animationDuration = (Math.random() * 3 + baseDuration) + 's';
+            sprite.style.fontSize = (Math.random() * 20 + 16) + 'px';
+            
+            if (isBurst) {
+                sprite.style.top = '40vh';
+                sprite.style.left = (Math.random() * 40 + 30) + 'vw';
+            }
+
+            universe.appendChild(sprite);
+
+            setTimeout(() => {
+                sprite.remove();
+            }, 6000);
+        }
+
+        setInterval(() => spawnSprite(false), 300);
+
+        function revealLoveLetter() {
+            const envelope = document.getElementById('loveEnvelope');
+            const actionHint = document.getElementById('actionHint');
+            
+            envelope.classList.toggle('open');
+            
+            if (envelope.classList.contains('open')) {
+                actionHint.style.opacity = '0';
+                
+                // Trigger smooth generated background music instantly
+                startMusic();
+
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => spawnSprite(true), i * 35);
+                }
+            } else {
+                actionHint.style.opacity = '1';
+                stopMusic();
+            }
+        }
+    </script>
+</body>
+</html>
+
+```
